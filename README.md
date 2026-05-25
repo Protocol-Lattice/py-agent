@@ -432,4 +432,3 @@ pytest
 
 The suite covers the core agent runtime, memory, embedders, guardrails, ADK,
 UTCP artifacts, and runnable examples.
-# py-agent

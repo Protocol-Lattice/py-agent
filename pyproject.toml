@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "protocol-lattice-py-agent"
+version = "0.1.0"
+description = "Python agent runtime based on the Desktop/go-agent project."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Protocol Lattice" }]
+dependencies = []
+
+[project.optional-dependencies]
+providers = [
+  "openai>=1.0",
+  "anthropic>=0.25",
+  "google-generativeai>=0.7",
+  "fastembed>=0.8.0",
+]
+fastembed = [
+  "fastembed>=0.8.0",
+]
+utcp = [
+  "utcp>=1.1.2",
+  "utcp-http>=1.1.0",
+  "code-mode>=1.1.0",
+]
+mcp = [
+  "fastmcp>=2.12",
+]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/py_agent"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/README.md",
+  "/pyproject.toml",
+  "/src/py_agent",
+  "/examples",
+  "/tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

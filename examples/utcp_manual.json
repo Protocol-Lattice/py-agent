@@ -1,0 +1,82 @@
+{
+  "manual_version": "1.0.0",
+  "utcp_version": "1.1.2",
+  "tools": [
+    {
+      "name": "researcher",
+      "description": "Run the researcher agent.",
+      "tags": [
+        "agent"
+      ],
+      "inputs": {
+        "type": "object",
+        "properties": {
+          "instruction": {
+            "type": "string",
+            "description": "Instruction or query for the agent."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Optional session id. Defaults to a tool-scoped session."
+          }
+        },
+        "required": [
+          "instruction"
+        ]
+      },
+      "outputs": {
+        "type": "object",
+        "properties": {
+          "response": {
+            "type": "string"
+          }
+        }
+      },
+      "tool_call_template": {
+        "call_template_type": "http",
+        "url": "http://127.0.0.1:8765/tools/researcher",
+        "http_method": "POST",
+        "content_type": "application/json",
+        "body_field": "body"
+      }
+    },
+    {
+      "name": "writer",
+      "description": "Run the writer agent.",
+      "tags": [
+        "agent"
+      ],
+      "inputs": {
+        "type": "object",
+        "properties": {
+          "instruction": {
+            "type": "string",
+            "description": "Instruction or query for the agent."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Optional session id. Defaults to a tool-scoped session."
+          }
+        },
+        "required": [
+          "instruction"
+        ]
+      },
+      "outputs": {
+        "type": "object",
+        "properties": {
+          "response": {
+            "type": "string"
+          }
+        }
+      },
+      "tool_call_template": {
+        "call_template_type": "http",
+        "url": "http://127.0.0.1:8765/tools/writer",
+        "http_method": "POST",
+        "content_type": "application/json",
+        "body_field": "body"
+      }
+    }
+  ]
+}
